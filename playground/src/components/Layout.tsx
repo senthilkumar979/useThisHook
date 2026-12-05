@@ -17,15 +17,15 @@ export const Layout = ({ activeId, children }: LayoutProps) => (
   <div className="min-h-screen lg:grid lg:grid-cols-[17.5rem_1fr]">
     <ThemeToggle />
     <MobileNav activeId={activeId} />
-    <aside className="hidden flex-col border-r border-line bg-aside p-5 backdrop-blur lg:sticky lg:top-0 lg:flex lg:h-screen">
-      <a href={homeHref()} className="mb-1 inline-block">
+    <aside className="hidden flex-col border-r border-line bg-aside p-5 backdrop-blur lg:sticky lg:top-0 lg:flex lg:h-svh lg:max-h-svh lg:self-start lg:overflow-hidden">
+      <a href={homeHref()} className="mb-1 inline-block shrink-0">
         <BrandMark size="sm" />
       </a>
-      <p className="mb-3 mt-3 text-sm leading-6 text-muted">
+      <p className="mb-3 mt-3 shrink-0 text-sm leading-6 text-muted">
         Typed React hooks with live previews and a full API reference.
       </p>
-      <SiteLinks className="mb-6" />
-      <SidebarScroll>
+      <SiteLinks className="mb-6 shrink-0" />
+      <SidebarScroll activeId={activeId}>
         <HookNav activeId={activeId} />
       </SidebarScroll>
     </aside>

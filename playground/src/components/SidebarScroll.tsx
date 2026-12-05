@@ -1,18 +1,24 @@
-import * as ScrollArea from '@radix-ui/react-scroll-area';
-import type { ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 
 interface SidebarScrollProps {
+  activeId?: string;
   children: ReactNode;
 }
 
-export const SidebarScroll = ({ children }: SidebarScrollProps) => (
-  <ScrollArea.Root className="min-h-0 flex-1 overflow-hidden">
-    <ScrollArea.Viewport className="h-full pr-2">{children}</ScrollArea.Viewport>
-    <ScrollArea.Scrollbar
-      className="flex w-2.5 touch-none select-none bg-transparent p-0.5"
-      orientation="vertical"
-    >
-      <ScrollArea.Thumb className="relative flex-1 rounded-full bg-line" />
-    </ScrollArea.Scrollbar>
-  </ScrollArea.Root>
-);
+/** Native overflow scroll — more reliable than Radix ScrollArea in a sticky flex column. */
+export const SidebarScroll = ({ activeId, children }: SidebarScrollProps) => {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const root = ref.current;
+    if (!root) return;
+    const active = root.querySelector<HTMLElement>('[aria-current="page"]');
+    active?.scrollIntoView({ block: 'nearest' });
+  }, [activeId]);
+
+  return (
+    <div ref={ref} className="min-h-0 flex-1 overflow-y-auto overscroll-contain pr-1">
+      {children}
+    </div>
+  );
+};
