@@ -6,13 +6,6 @@ import { applyTheme, readTheme } from './theme';
 
 applyTheme(readTheme());
 
-const fingerprintApiKey = import.meta.env.VITE_FINGERPRINT_API_KEY;
-if (!fingerprintApiKey) {
-  throw new Error(
-    'Missing VITE_FINGERPRINT_API_KEY. Set it in .env.local and in Vercel Environment Variables.',
-  );
-}
-
 const rootElement = document.getElementById('root');
 if (!rootElement) throw new Error('Root element not found');
 
