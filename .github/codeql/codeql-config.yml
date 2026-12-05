@@ -1,0 +1,8 @@
+name: useThisHook library
+
+# Maintainer tooling. Not part of the package end users install.
+paths-ignore:
+  - .github
+  - .github/**
+  - growth
+  - growth/**
