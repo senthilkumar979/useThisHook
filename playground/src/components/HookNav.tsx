@@ -7,43 +7,43 @@ interface HookNavProps {
   activeId?: string;
 }
 
+const topLinkClass = (isActive: boolean) =>
+  `rounded-lg px-2.5 py-1.5 text-sm font-medium ${
+    isActive
+      ? 'bg-violet-500/15 text-fg shadow-[inset_0_0_0_1px_rgba(139,92,246,0.35)]'
+      : 'text-muted hover:bg-code hover:text-fg'
+  }`;
+
 export const HookNav = ({ activeId }: HookNavProps) => {
   const groups = ['State', 'Browser', 'App'] as const;
-
   const isHome = !activeId;
 
   return (
-    <nav className="flex flex-col gap-5 pr-1">
-      <a
-        href={homeHref()}
-        aria-current={isHome ? 'page' : undefined}
-        className={`rounded-lg px-2.5 py-1.5 text-sm font-medium ${
-          isHome
-            ? 'bg-violet-500/15 text-fg shadow-[inset_0_0_0_1px_rgba(139,92,246,0.35)]'
-            : 'text-muted hover:bg-code hover:text-fg'
-        }`}
-      >
-        Home
-      </a>
-      {(
-        [
-          { id: 'compare', label: 'Compare' },
-          { id: 'mcp', label: 'MCP' },
-        ] as const
-      ).map((item) => (
+    <nav className="flex flex-col gap-5 pb-2">
+      <div className="flex flex-col gap-0.5">
         <a
-          key={item.id}
-          href={pageHref(item.id)}
-          aria-current={activeId === item.id ? 'page' : undefined}
-          className={`rounded-lg px-2.5 py-1.5 text-sm font-medium ${
-            activeId === item.id
-              ? 'bg-violet-500/15 text-fg shadow-[inset_0_0_0_1px_rgba(139,92,246,0.35)]'
-              : 'text-muted hover:bg-code hover:text-fg'
-          }`}
+          href={homeHref()}
+          aria-current={isHome ? 'page' : undefined}
+          className={topLinkClass(isHome)}
         >
-          {item.label}
+          Home
         </a>
-      ))}
+        {(
+          [
+            { id: 'compare', label: 'Compare' },
+            { id: 'mcp', label: 'MCP' },
+          ] as const
+        ).map((item) => (
+          <a
+            key={item.id}
+            href={pageHref(item.id)}
+            aria-current={activeId === item.id ? 'page' : undefined}
+            className={topLinkClass(activeId === item.id)}
+          >
+            {item.label}
+          </a>
+        ))}
+      </div>
       {groups.map((group) => {
         const hooks = hooksCatalog.filter((hook) => hook.category === group);
         return (
@@ -56,6 +56,7 @@ export const HookNav = ({ activeId }: HookNavProps) => {
                   <a
                     key={hook.id}
                     href={hookPageHref(hook.id)}
+                    aria-current={isActive ? 'page' : undefined}
                     className={`flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 font-mono text-[0.8rem] ${
                       isActive
                         ? 'bg-violet-500/15 text-fg shadow-[inset_0_0_0_1px_rgba(139,92,246,0.35)]'
