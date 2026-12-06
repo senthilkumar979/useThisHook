@@ -31,6 +31,7 @@ export const HookNav = ({ activeId }: HookNavProps) => {
         {(
           [
             { id: 'compare', label: 'Compare' },
+            { id: 'guides', label: 'Guides' },
             { id: 'mcp', label: 'MCP' },
           ] as const
         ).map((item) => (

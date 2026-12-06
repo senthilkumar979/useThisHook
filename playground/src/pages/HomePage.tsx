@@ -1,4 +1,4 @@
-import { BrandMark } from '../components/BrandMark';
+import { CodeBlock } from '../components/CodeBlock';
 import { hookPageHref, pageHref } from '../hookHref';
 import { trustBadges } from '../trustBadges';
 import { HomeBenefits } from './HomeBenefits';
@@ -7,13 +7,17 @@ import { HomeHookIndex } from './HomeHookIndex';
 import { HomeInstall } from './HomeInstall';
 import { HomeSpotlight } from './HomeSpotlight';
 
+const installCommand = 'npm i usethishook';
+
+const primaryCtaClass =
+  'rounded-full bg-violet-700 px-5 py-2.5 text-sm font-medium text-white shadow-lg shadow-violet-700/25 hover:bg-violet-800';
+
+const secondaryCtaClass =
+  'rounded-full border border-line bg-surface px-5 py-2.5 text-sm text-fg hover:bg-code';
+
 export const HomePage = () => (
   <div className="mx-auto max-w-4xl space-y-16">
     <header className="space-y-5">
-      <BrandMark />
-      <p className="text-[0.7rem] font-medium uppercase tracking-[0.18em] text-violet-700 dark:text-violet-300/80">
-        53 typed hooks · Zero runtime deps
-      </p>
       <h1 className="text-4xl font-semibold tracking-tight text-fg md:text-5xl">
         Promise dialogs and 53 hooks. Zero runtime deps.
       </h1>
@@ -21,37 +25,29 @@ export const HomePage = () => (
         Await confirm() in a click handler. Import debounce, storage, and browser APIs without a UI
         kit. TypeScript, SSR-safe, live playground. Built for React 18+.
       </p>
+      <CodeBlock
+        label="Terminal"
+        code={installCommand}
+        copyLabel="Copy install command"
+        copiedToast="I knew it! Welcome to the club"
+      />
       <div className="flex flex-wrap gap-3">
-        <a
-          href="#install"
-          className="rounded-full bg-gradient-to-r from-violet-500 to-sky-500 px-5 py-2.5 text-sm font-medium text-white shadow-lg shadow-violet-500/20"
-        >
-          Install
+        <a href="#install" className={primaryCtaClass}>
+          See example
         </a>
-        <a
-          href={hookPageHref('useConfirm')}
-          className="rounded-full border border-line bg-surface px-5 py-2.5 text-sm text-fg hover:bg-code"
-        >
+        <a href={hookPageHref('useConfirm')} className={secondaryCtaClass}>
           Try useConfirm
         </a>
-        <a
-          href={pageHref('compare')}
-          className="rounded-full border border-line bg-surface px-5 py-2.5 text-sm text-fg hover:bg-code"
-        >
+        <a href={pageHref('compare')} className={secondaryCtaClass}>
           vs usehooks-ts
         </a>
-        <a
-          href={pageHref('mcp')}
-          className="rounded-full border border-line bg-surface px-5 py-2.5 text-sm text-fg hover:bg-code"
-        >
+        <a href={pageHref('guides')} className={secondaryCtaClass}>
+          Guides
+        </a>
+        <a href={pageHref('mcp')} className={secondaryCtaClass}>
           MCP for Cursor
         </a>
       </div>
-      <p className="max-w-2xl text-sm leading-6 text-muted">
-        New to hooks? A hook is a function that starts with <span className="text-fg">use</span>{' '}
-        (like <span className="font-mono text-fg">useState</span>). Install the package, import one
-        hook, and use it like any other React hook — no UI kit required.
-      </p>
       <div className="space-y-2">
         <div className="flex flex-wrap items-center gap-2">
           {trustBadges.map((badge) => (

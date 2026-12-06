@@ -1,12 +1,20 @@
 import { renderToString } from 'react-dom/server';
 import { DocumentApp } from './DocumentApp';
+import { guidesCatalog } from './guidesCatalog';
 import { playgroundBase, routeFromPathname } from './hookHref';
 import { hooksCatalog } from './hooksCatalog';
 import { seoForRoute } from './routeSeo';
 import { setSsrPathname } from './ssrPath';
 
 export function listRouteIds() {
-  return ['', 'compare', 'mcp', ...hooksCatalog.map((hook) => hook.id)];
+  return [
+    '',
+    'compare',
+    'mcp',
+    'guides',
+    ...guidesCatalog.map((guide) => guide.id),
+    ...hooksCatalog.map((hook) => hook.id),
+  ];
 }
 
 export function renderRoute(id: string) {

@@ -28,6 +28,8 @@ function assertContent(id: string, html: string) {
     '': 'useDebounce',
     compare: 'usehooks-ts',
     mcp: 'usethishook-mcp',
+    guides: 'Common React hook problems',
+    'await-confirm-dialog': 'await a confirm dialog',
     useConfirm: 'useConfirm',
   };
   const needle = checks[id];
