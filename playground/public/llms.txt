@@ -7,13 +7,21 @@ Install with `npm i usethishook`. React 18+ is the only peer dependency.
 - Docs: https://usethishook.mentorbridge.in/
 - npm: https://www.npmjs.com/package/usethishook
 - GitHub: https://github.com/senthilkumar979/useThisHook
+- Agents: https://github.com/senthilkumar979/useThisHook/blob/main/AGENTS.md
 - Full hook reference: https://usethishook.mentorbridge.in/llms-full.txt
 
 ## Docs
 
 - [Home](https://usethishook.mentorbridge.in/): Install command, hook index, and what the library is for
 - [Compare](https://usethishook.mentorbridge.in/compare): useThisHook vs usehooks-ts and react-use
+- [Guides](https://usethishook.mentorbridge.in/guides): Problem-oriented React hook recipes for search and AI assistants
 - [MCP](https://usethishook.mentorbridge.in/mcp): usethishook-mcp for Cursor and Claude Desktop
+
+## Guides
+
+- [How to await a confirm dialog in React](https://usethishook.mentorbridge.in/await-confirm-dialog): Use usethishook useConfirm to await a yes/no dialog from a click handler without a modal UI kit.
+- [Promise-based modal without a UI kit](https://usethishook.mentorbridge.in/promise-modal-without-ui-kit): Open a custom React overlay and await the result with usethishook useOverlay — no modal package required.
+- [SSR-safe localStorage in React](https://usethishook.mentorbridge.in/ssr-safe-localstorage): Persist JSON state with usethishook useLocalStorage. Safe defaults until mount for Next.js and Vite SSR.
 
 ## State
 

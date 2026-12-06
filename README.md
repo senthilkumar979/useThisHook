@@ -9,7 +9,7 @@ storage, forms, browser APIs. TypeScript. SSR-safe. React 18+.
 npm i usethishook
 ```
 
-**[Playground](https://usethishook.mentorbridge.in/)** · [Compare vs usehooks-ts](https://usethishook.mentorbridge.in/compare) · [MCP for Cursor](https://usethishook.mentorbridge.in/mcp) · [npm](https://www.npmjs.com/package/usethishook) · [Wiki](https://github.com/senthilkumar979/useThisHook/wiki) · [Changelog](CHANGELOG.md)
+**[Playground](https://usethishook.mentorbridge.in/)** · [Compare vs usehooks-ts](https://usethishook.mentorbridge.in/compare) · [Guides](https://usethishook.mentorbridge.in/guides) · [MCP for Cursor](https://usethishook.mentorbridge.in/mcp) · [llms.txt](https://usethishook.mentorbridge.in/llms.txt) · [AGENTS.md](AGENTS.md) · [npm](https://www.npmjs.com/package/usethishook) · [Wiki](https://github.com/senthilkumar979/useThisHook/wiki) · [Changelog](CHANGELOG.md)
 
 [![npm](https://img.shields.io/npm/v/usethishook.svg)](https://www.npmjs.com/package/usethishook)
 [![downloads](https://img.shields.io/npm/dw/usethishook.svg)](https://www.npmjs.com/package/usethishook)

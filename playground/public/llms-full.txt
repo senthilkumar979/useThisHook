@@ -7,7 +7,28 @@ Install: `npm i usethishook`
 - Docs: https://usethishook.mentorbridge.in/
 - npm: https://www.npmjs.com/package/usethishook
 - GitHub: https://github.com/senthilkumar979/useThisHook
+- Agents: https://github.com/senthilkumar979/useThisHook/blob/main/AGENTS.md
 - Short catalog: https://usethishook.mentorbridge.in/llms.txt
+
+## Guides
+
+## How to await a confirm dialog in React
+
+Use usethishook useConfirm to await a yes/no dialog from a click handler without a modal UI kit.
+
+- Docs: https://usethishook.mentorbridge.in/await-confirm-dialog
+
+## Promise-based modal without a UI kit
+
+Open a custom React overlay and await the result with usethishook useOverlay — no modal package required.
+
+- Docs: https://usethishook.mentorbridge.in/promise-modal-without-ui-kit
+
+## SSR-safe localStorage in React
+
+Persist JSON state with usethishook useLocalStorage. Safe defaults until mount for Next.js and Vite SSR.
+
+- Docs: https://usethishook.mentorbridge.in/ssr-safe-localstorage
 
 ## useBoolean
 

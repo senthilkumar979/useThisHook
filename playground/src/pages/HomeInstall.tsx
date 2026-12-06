@@ -1,8 +1,6 @@
 import { CodeBlock } from '../components/CodeBlock';
 import { hookPageHref, pageHref } from '../hookHref';
 
-const installCommand = `npm i usethishook`;
-
 const usageExample = `import { useConfirm } from 'usethishook';
 
 export const DeleteButton = () => {
@@ -48,13 +46,13 @@ export const HomeInstall = () => (
       </a>
       .
     </p>
-    <CodeBlock
-      label="Terminal"
-      code={installCommand}
-      copiedToast="I knew it! Welcome to the club"
-    />
+    <p className="max-w-2xl text-sm leading-6 text-muted">
+      New to hooks? A hook is a function that starts with <span className="text-fg">use</span> (like{' '}
+      <span className="font-mono text-fg">useState</span>). Import one hook and use it like any
+      other React hook — no UI kit required.
+    </p>
     <p className="text-sm leading-6 text-muted">
-      Then import a named hook. Start with confirm — or open the{' '}
+      Start with confirm — or open the{' '}
       <a
         className="font-medium text-violet-700 underline decoration-violet-400/50 underline-offset-2 hover:decoration-violet-500 dark:text-violet-300"
         href={hookPageHref('useConfirm')}
@@ -63,6 +61,6 @@ export const HomeInstall = () => (
       </a>
       {':'}
     </p>
-    <CodeBlock label="React" code={usageExample} />
+    <CodeBlock label="React" code={usageExample} copyLabel="Copy React example" />
   </section>
 );

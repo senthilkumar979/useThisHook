@@ -39,6 +39,10 @@ export const SiteFooter = () => (
         Compare
       </a>{' '}
       ·{' '}
+      <a className={linkClass} href={pageHref('guides')}>
+        Guides
+      </a>{' '}
+      ·{' '}
       <a className={linkClass} href={pageHref('mcp')}>
         MCP
       </a>{' '}

@@ -1,5 +1,5 @@
 export const buttonClass =
-  'rounded-full bg-gradient-to-r from-violet-500 to-sky-500 px-4 py-2 text-sm font-medium text-white shadow-lg shadow-violet-500/20 hover:brightness-110';
+  'rounded-full bg-violet-700 px-4 py-2 text-sm font-medium text-white shadow-lg shadow-violet-700/25 hover:bg-violet-800';
 
 export const ghostButtonClass =
   'rounded-full border border-line bg-surface px-4 py-2 text-sm text-fg hover:bg-code';

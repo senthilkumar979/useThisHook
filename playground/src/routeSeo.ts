@@ -1,4 +1,5 @@
 import { version } from '../../package.json';
+import { getGuideById } from './guidesCatalog';
 import { getHookById, hooksCatalog } from './hooksCatalog';
 
 export const SITE_ORIGIN = 'https://usethishook.mentorbridge.in';
@@ -17,6 +18,10 @@ const COMPARE_DESCRIPTION =
 
 const MCP_TITLE = 'usethishook-mcp — React hook docs for Cursor and Claude';
 const MCP_DESCRIPTION = `MCP server for useThisHook. List, search, and paste APIs for ${hookCount} TypeScript React hooks in Cursor and Claude Desktop.`;
+
+const GUIDES_TITLE = 'React hook guides — useThisHook';
+const GUIDES_DESCRIPTION =
+  'Short answers for await confirm(), promise modals without a UI kit, and SSR-safe localStorage using usethishook.';
 
 export interface RouteSeo {
   route: string;
@@ -92,6 +97,12 @@ function pageJsonLd(title: string, description: string, canonical: string) {
 function routeCopy(route: string) {
   if (route === 'compare') return { title: COMPARE_TITLE, description: COMPARE_DESCRIPTION };
   if (route === 'mcp') return { title: MCP_TITLE, description: MCP_DESCRIPTION };
+  if (route === 'guides') return { title: GUIDES_TITLE, description: GUIDES_DESCRIPTION };
+
+  const guide = route ? getGuideById(route) : undefined;
+  if (guide) {
+    return { title: `${guide.title} — useThisHook`, description: guide.description };
+  }
 
   const hook = route ? getHookById(route) : undefined;
   if (hook) {
