@@ -1,5 +1,7 @@
+import { GUIDE_IDS } from './guidesCatalog';
+
 const HOOK_ID = /^use[A-Za-z0-9]+$/;
-const STATIC_PAGES = new Set(['compare', 'mcp']);
+const STATIC_PAGES = new Set(['compare', 'mcp', 'guides']);
 
 /** Vite base path, always ending with `/` (e.g. `/` or `/useThisHook/`). */
 export function playgroundBase(): string {
@@ -16,11 +18,16 @@ export function hookPageHref(id: string) {
   return `${playgroundBase()}${id}`;
 }
 
-export function pageHref(id: 'compare' | 'mcp') {
+export function pageHref(id: 'compare' | 'mcp' | 'guides') {
   return `${playgroundBase()}${id}`;
 }
 
-/** Strip Vite base from pathname; returns hook id or `''` for home. */
+export function guidePageHref(id: string) {
+  if (!GUIDE_IDS.has(id)) return pageHref('guides');
+  return `${playgroundBase()}${id}`;
+}
+
+/** Strip Vite base from pathname; returns hook id, static page id, guide id, or `''` for home. */
 export function routeFromPathname(pathname: string): string {
   const base = playgroundBase();
   let path = pathname;
@@ -30,7 +37,7 @@ export function routeFromPathname(pathname: string): string {
   const trimmed = path.replace(/^\//, '').replace(/\/$/, '');
   if (!trimmed) return '';
   const segment = trimmed.split('/')[0] ?? '';
-  if (HOOK_ID.test(segment) || STATIC_PAGES.has(segment)) return segment;
+  if (HOOK_ID.test(segment) || STATIC_PAGES.has(segment) || GUIDE_IDS.has(segment)) return segment;
   return '';
 }
 
